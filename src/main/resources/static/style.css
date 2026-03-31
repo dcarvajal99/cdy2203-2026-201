@@ -227,4 +227,24 @@ body {
     border: 1px solid #ddd;
     border-radius: 6px;
   }
+
+  .hidden {
+    display: none;
+  }
+
+  .error-text {
+    color: red;
+  }
+
+  .form-error {
+    margin-top: 1rem;
+  }
+
+  .search-form {
+    margin-bottom: 1rem;
+  }
+
+  .pets-message {
+    margin-bottom: 0.75rem;
+  }
   

@@ -26,62 +26,16 @@
             <input type="number" id="age" min="0" required />
         </div>
         <div>
-            <label>Dueño:</label>
+            <label>Dueno:</label>
             <input type="text" id="owner" required />
         </div>
         <div class="form-actions">
             <button class="btn btn-primary" type="submit">Guardar</button>
             <a class="btn btn-secondary" href="/patients">Cancelar</a>
         </div>
-        <div id="errorPatient" style="color: red; margin-top: 1rem;"></div>
+        <div id="errorPatient" class="error-text form-error"></div>
     </form>
 </div>
-<script>
-    document.getElementById('patientForm').addEventListener('submit', async function(event) {
-        event.preventDefault();
-        const token = localStorage.getItem('jwtToken');
-        if (!token) { window.location.href = '/login'; return; }
-
-        const body = {
-            name: document.getElementById('name').value,
-            species: document.getElementById('species').value,
-            breed: document.getElementById('breed').value,
-            age: parseInt(document.getElementById('age').value, 10),
-            owner: document.getElementById('owner').value
-        };
-
-        try {
-            console.log('-> Frontend: POST /api/patients body=', body);
-            const response = await fetch('/api/patients', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': 'Bearer ' + token,
-                },
-                body: JSON.stringify(body)
-            });
-            console.log('<- Frontend: POST /api/patients status=' + response.status);
-
-            if (response.status === 401 || response.status === 403) {
-                localStorage.removeItem('jwtToken');
-                window.location.href = '/login';
-                return;
-            }
-
-            if (!response.ok) {
-                const err = await response.text();
-                console.error('Frontend: POST /api/patients error response=', err);
-                document.getElementById('errorPatient').textContent = 'Error: ' + err;
-                return;
-            }
-
-            console.log('<- Frontend: POST /api/patients success');
-            window.location.href = '/patients';
-        } catch (err) {
-            console.error('Frontend: POST /api/patients error=', err);
-            document.getElementById('errorPatient').textContent = 'Error al guardar paciente.';
-        }
-    });
-</script>
+<script th:src="@{/js/new_patient.js}"></script>
 </body>
 </html>

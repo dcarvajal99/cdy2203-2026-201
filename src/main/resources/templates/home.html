@@ -11,38 +11,17 @@
             <h1>Bienvenido</h1>
             <p th:text="${name}"></p>
         </div>
-        
+
         <div class="home-actions">
-            <!-- Botones controlados por JavaScript -->
-            <a id="btnLogin" th:href="@{/login}" class="btn btn-primary" style="display:none;">Iniciar Sesión</a>
-            
-            <a id="btnPatients" th:href="@{/patients}" class="btn btn-primary" style="display:none;">Ver Pacientes</a>
-            <a id="btnAppointments" th:href="@{/appointments}" class="btn btn-primary" style="display:none;">Ver Citas</a>
-            <a id="btnPets" th:href="@{/pets}" class="btn btn-primary" style="display:none;">Ver Mascotas</a>
-            <button id="btnLogout" class="btn btn-secondary" style="display:none;">Cerrar Sesión</button>
+            <a id="btnLogin" th:href="@{/login}" class="btn btn-primary hidden">Iniciar Sesion</a>
+
+            <a id="btnPatients" th:href="@{/patients}" class="btn btn-primary hidden">Ver Pacientes</a>
+            <a id="btnAppointments" th:href="@{/appointments}" class="btn btn-primary hidden">Ver Citas</a>
+            <a id="btnPets" th:href="@{/pets}" class="btn btn-primary hidden">Ver Mascotas</a>
+            <button id="btnLogout" class="btn btn-secondary hidden">Cerrar Sesion</button>
         </div>
     </div>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const token = localStorage.getItem('jwtToken');
-
-            if (token) {
-                // Usuario Logeado
-                document.getElementById('btnPatients').style.display = 'inline-block';
-                document.getElementById('btnAppointments').style.display = 'inline-block';
-                document.getElementById('btnPets').style.display = 'inline-block';
-                document.getElementById('btnLogout').style.display = 'inline-block';
-            } else {
-                // Usuario No Logeado
-                document.getElementById('btnLogin').style.display = 'inline-block';
-            }
-
-            document.getElementById('btnLogout').addEventListener('click', function() {
-                localStorage.removeItem('jwtToken');
-                window.location.reload();
-            });
-        });
-    </script>
+    <script th:src="@{/js/home.js}"></script>
 </body>
 </html>
